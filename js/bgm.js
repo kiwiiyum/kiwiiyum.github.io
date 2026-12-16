@@ -4,11 +4,11 @@
   audio.preload = 'auto';
   audio.loop = true;
   const level = 0.28, fade = 0.8;
-  let muted = false, starting = false;
+  let muted = false, starting = false, firstStart = null;
   audio.volume = 0;
   function update() {
-    const d = audio.duration, t = audio.currentTime;
-    const envelope = Number.isFinite(d) ? Math.max(0, Math.min(1, t / fade, (d-t) / fade)) : 0;
+    if (!audio.paused && firstStart === null) firstStart = performance.now();
+    const envelope = firstStart === null ? 0 : Math.min(1, (performance.now() - firstStart) / (fade * 1000));
     audio.volume = muted ? 0 : level * envelope;
     requestAnimationFrame(update);
   }
