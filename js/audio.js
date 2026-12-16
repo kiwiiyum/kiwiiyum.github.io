@@ -39,6 +39,6 @@
     power() { [523, 659, 784, 1047].forEach((f, i) => this.beep(f, 0.1, 0.045, i * 0.06)); },
     deny() { this.beep(180, 0.12, 0.05, 0, 120, 'square'); },
     land() { this.beep(120, 0.05, 0.03, 0, 80, 'triangle'); },
-    toggle() { this.muted = !this.muted; return this.muted; },
+    toggle() { this.muted = !this.muted; window.KiwiiBGM?.setMuted(this.muted); return this.muted; },
   });
 })();
